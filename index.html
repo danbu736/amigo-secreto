@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎁 Amigo Secreto</title>
+
+  <style>
+    :root{
+      --bg-dark: #0a0e1a;
+      --bg-mid: #0f1419;
+      --accent-red: #dc2626;
+      --accent-green: #10b981;
+      --accent-gold: #fbbf24;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: rgba(255, 255, 255, 0.95);
+      --text-secondary: rgba(255, 255, 255, 0.65);
+      --text-muted: rgba(255, 255, 255, 0.45);
+      --input-bg: rgba(255, 255, 255, 0.05);
+      --input-border: rgba(255, 255, 255, 0.12);
+      --input-focus: rgba(16, 185, 129, 0.4);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    * { 
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html, body { 
+      height: 100%;
+      overflow-x: hidden;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      color: var(--text-primary);
+      background: var(--bg-dark);
+      position: relative;
+      line-height: 1.6;
+    }
+
+    /* Fondo animado con partículas navideñas */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(ellipse 800px 600px at 10% 20%, rgba(220, 38, 38, 0.12), transparent 60%),
+        radial-gradient(ellipse 1000px 800px at 90% 80%, rgba(16, 185, 129, 0.08), transparent 60%),
+        radial-gradient(ellipse 600px 400px at 50% 50%, rgba(251, 191, 36, 0.05), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .snowflakes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 1em;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    /* Header mejorado */
+    header {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 20px 0 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-green) 100%);
+      box-shadow: var(--shadow-md), 0 0 30px rgba(220, 38, 38, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      position: relative;
+    }
+
+    .badge::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 16px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-green));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.5;
+    }
+
+    .title h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .title p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      max-width: 320px;
+    }
+
+    /* Music bar mejorada */
+    .musicBar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .musicLeft {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .iconBtn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+      font-size: 18px;
+    }
+
+    .iconBtn:hover {
+      background: var(--input-border);
+      border-color: var(--accent-green);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .iconBtn:active {
+      transform: translateY(0);
+    }
+
+    .pill {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 120px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--input-bg);
+      outline: none;
+      accent-color: var(--accent-green);
+    }
+
+    /* Grid layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { 
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards mejoradas */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cardHeader {
+      padding: 24px 24px 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .cardHeader h2 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+
+    .cardHeader p {
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Form mejorado */
+    .form {
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .fieldGroup {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field {
+      position: relative;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 14px;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .field:focus-within {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 3px var(--input-focus);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    select, input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 15px;
+      padding: 14px 16px;
+      font-family: inherit;
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='rgba(255,255,255,0.5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 44px;
+    }
+
+    select option {
+      background: var(--bg-mid);
+      color: var(--text-primary);
+      padding: 12px;
+    }
+
+    input::placeholder {
+      color: var(--text-muted);
+    }
+
+    input[type="password"] {
+      letter-spacing: 2px;
+    }
+
+    input[type="password"]::placeholder {
+      letter-spacing: normal;
+    }
+
+    /* Botones mejorados */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, var(--accent-green) 0%, #059669 100%);
+      color: white;
+      padding: 16px 24px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm), 0 0 20px rgba(16, 185, 129, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md), 0 0 30px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Mensajes */
+    .hint {
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+    }
+
+    .msg {
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid;
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .msg.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border-color: var(--accent-green);
+      color: #6ee7b7;
+    }
+
+    .msg.bad {
+      display: block;
+      background: rgba(220, 38, 38, 0.15);
+      border-color: var(--accent-red);
+      color: #fca5a5;
+    }
+
+    /* Carrusel mejorado */
+    .carouselWrap {
+      padding: 24px;
+    }
+
+    .carousel {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: var(--bg-mid);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slidesContainer {
+      width: 100%;
+      height: 500px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      height: 100%;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: var(--bg-mid);
+    }
+
+    .slide img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .navBtn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(10, 14, 26, 0.8);
+      color: white;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+      font-size: 20px;
+    }
+
+    .navBtn:hover {
+      background: rgba(10, 14, 26, 0.95);
+      border-color: var(--accent-green);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .navPrev { left: 16px; }
+    .navNext { right: 16px; }
+
+    .counter {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(10, 14, 26, 0.8);
+      border: 1px solid var(--card-border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+
+    .dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 16px;
+      padding: 0 12px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot:hover {
+      background: var(--input-border);
+    }
+
+    .dot.active {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      transform: scale(1.4);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .wrap {
+        padding: 16px 16px 60px;
+      }
+
+      header {
+        padding: 16px 0 24px;
+      }
+
+      .badge {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+      }
+
+      .title h1 {
+        font-size: 20px;
+      }
+
+      .musicBar {
+        width: 100%;
+      }
+
+      input[type="range"] {
+        width: 100px;
+      }
+
+      .slidesContainer {
+        height: 400px;
+      }
+
+      .navBtn {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+
+      .navPrev { left: 12px; }
+      .navNext { right: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slides,
+      .btn,
+      .iconBtn,
+      .card,
+      .navBtn,
+      .dot {
+        transition: none;
+      }
+      
+      .snowflake {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Copos de nieve decorativos -->
+  <div class="snowflakes" id="snowflakes"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="badge">🎁</div>
+        <div class="title">
+          <h1>Amigo Secreto</h1>
+          <p>Recibe tu amigo secreto en tu correo (una sola vez por nombre)</p>
+        </div>
+      </div>
+
+      <div class="musicBar">
+        <div class="musicLeft">
+          <button class="iconBtn" id="musicBtn" aria-label="Reproducir o pausar música">▶️</button>
+          <div class="pill" id="musicLabel">🎄 Música: apagada</div>
+        </div>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="0.55" aria-label="Volumen" />
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- FORM CARD -->
+      <section class="card">
+        <div class="cardHeader">
+          <h2>📩 Enviar mi resultado</h2>
+          <p>
+            Selecciona tu nombre, escribe tu correo y el PIN del grupo.
+            Te llegará un correo con tu amigo secreto y las reglas.
+          </p>
+        </div>
+
+        <div class="form">
+          <div class="fieldGroup">
+            <label for="nombre">Tu nombre</label>
+            <div class="field">
+              <select id="nombre">
+                <option value="">Selecciona tu nombre...</option>
+                <option>Isabella</option>
+                <option>Melisa</option>
+                <option>Nicolas</option>
+                <option>Juan Jose</option>
+                <option>Manuel</option>
+                <option>Daniel</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fieldGroup">
+            <label for="correo">Tu correo</label>
+            <div class="field">
+              <input id="correo" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="fieldGroup">
+            <label for="pin">PIN del grupo</label>
+            <div class="field">
+              <input id="pin" type="password" placeholder="Ingresa el PIN" autocomplete="off" />
+            </div>
+          </div>
+
+          <button id="btn" class="btn">Enviar mi amigo secreto</button>
+
+          <div class="hint">
+            💡 <b>Tip:</b> Si no te llega el correo, revisa tu carpeta de Spam o Promociones.
+          </div>
+
+          <div id="out" class="msg"></div>
+        </div>
+      </section>
+
+      <!-- CAROUSEL CARD -->
+      <section class="card">
+        <div class="cardHeader">
+          <h2>📸 Galería del grupo</h2>
+          <p>Desliza o usa las flechas para ver las fotos</p>
+        </div>
+
+        <div class="carouselWrap">
+          <div class="carousel" id="carousel">
+            <div class="slidesContainer">
+              <button class="navBtn navPrev" id="prev" aria-label="Anterior">◀</button>
+              <button class="navBtn navNext" id="next" aria-label="Siguiente">▶</button>
+              <div class="counter" id="counter">1 / 33</div>
+              <div class="slides" id="slides"></div>
+            </div>
+          </div>
+
+          <div class="dots" id="dots" aria-label="Indicadores del carrusel"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Hecho con ❤️ para el grupo 🎄✨
+    </footer>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="music" preload="auto" loop>
+    <source src="ECO%20DE%20TU%20ADIOSPASTOR%20LOPEZ.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Crear copos de nieve
+    function createSnowflakes() {
+      const container = document.getElementById('snowflakes');
+      const snowflakeChars = ['❄', '❅', '❆', '✦', '✧'];
+      const count = 25;
+
+      for (let i = 0; i < count; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+        snowflake.style.left = Math.random() * 100 + '%';
+        snowflake.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        snowflake.style.animationDelay = Math.random() * 10 + 's';
+        snowflake.style.fontSize = (Math.random() * 0.8 + 0.5) + 'em';
+        snowflake.style.opacity = Math.random() * 0.6 + 0.2;
+        container.appendChild(snowflake);
+      }
+    }
+
+    createSnowflakes();
+
+    // URL de Apps Script
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwhw46po-cx9KmQIexv7aZ1Bjv9ssthMcDMwPqeNQcIXfKBEDBZL1Vg2Gh4J5PzdvuAPg/exec";
+
+    // FORM SUBMIT
+    const out = document.getElementById("out");
+    const btn = document.getElementById("btn");
+
+    function show(msg, ok = true) {
+      out.className = "msg " + (ok ? "ok" : "bad");
+      out.textContent = msg;
+    }
+
+    btn.addEventListener("click", async () => {
+      const nombre = document.getElementById("nombre").value.trim();
+      const correo = document.getElementById("correo").value.trim();
+      const pin = document.getElementById("pin").value.trim();
+
+      if (!nombre || !correo || !pin) {
+        show("⚠️ Por favor completa todos los campos.", false);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Enviando...";
+
+      try {
+        const form = new URLSearchParams();
+        form.append("nombre", nombre);
+        form.append("correo", correo);
+        form.append("pin", pin);
+
+        const res = await fetch(WEB_APP_URL, { method: "POST", body: form });
+        const text = await res.text();
+
+        let data;
+        try { data = JSON.parse(text); }
+        catch { data = { ok: false, error: text }; }
+
+        if (data.ok === false) {
+          show("❌ " + (data.error || "Error enviando."), false);
+        } else {
+          show("✅ ¡Listo! Revisa tu correo (y la carpeta de spam).", true);
+        }
+      } catch (e) {
+        show("❌ No se pudo conectar con el servidor.", false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enviar mi amigo secreto";
+      }
+    });
+
+    // MUSIC CONTROLS
+    const music = document.getElementById("music");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicLabel = document.getElementById("musicLabel");
+    const vol = document.getElementById("vol");
+    const nombreSelect = document.getElementById("nombre");
+
+    music.volume = Number(vol.value);
+    let musicStarted = false;
+
+    function setMusicUI(playing){
+      musicBtn.textContent = playing ? "⏸️" : "▶️";
+      musicLabel.textContent = playing ? "🎄 Música: sonando" : "🎄 Música: apagada";
+    }
+    setMusicUI(false);
+
+    // Intentar reproducir música automáticamente
+    async function tryAutoplay() {
+      if (musicStarted) return;
+      try {
+        await music.play();
+        setMusicUI(true);
+        musicStarted = true;
+      } catch(err) {
+        // El navegador bloqueó el autoplay, esperamos interacción del usuario
+        console.log("Autoplay bloqueado, esperando interacción del usuario");
+      }
+    }
+
+    // Intentar reproducir al cargar la página
+    tryAutoplay();
+
+    // Reproducir cuando el usuario selecciona su nombre
+    nombreSelect.addEventListener("change", async () => {
+      if (nombreSelect.value && !musicStarted) {
+        try {
+          await music.play();
+          setMusicUI(true);
+          musicStarted = true;
+        } catch(err) {
+          console.log("No se pudo reproducir la música");
+        }
+      }
+    });
+
+    // Control manual de música
+    musicBtn.addEventListener("click", async () => {
+      try{
+        if (music.paused){
+          await music.play();
+          setMusicUI(true);
+          musicStarted = true;
+        } else {
+          music.pause();
+          setMusicUI(false);
+        }
+      }catch(err){
+        setMusicUI(false);
+        alert("Tu navegador bloqueó el autoplay. Presiona el botón ▶️ para reproducir.");
+      }
+    });
+
+    vol.addEventListener("input", () => {
+      music.volume = Number(vol.value);
+    });
+
+    // CAROUSEL
+    const TOTAL = 33;
+    const slidesEl = document.getElementById("slides");
+    const dotsEl = document.getElementById("dots");
+    const counterEl = document.getElementById("counter");
+    const prevBtn = document.getElementById("prev");
+    const nextBtn = document.getElementById("next");
+    const carousel = document.getElementById("carousel");
+
+    let index = 0;
+    let autoplayInterval = null;
+
+    // Crear slides
+    for(let i = 1; i <= TOTAL; i++){
+      const slide = document.createElement("div");
+      slide.className = "slide";
+
+      const img = document.createElement("img");
+      img.src = `${i}.jpeg`;
+      img.alt = `Foto ${i}`;
+      img.loading = "lazy";
+
+      slide.appendChild(img);
+      slidesEl.appendChild(slide);
+
+      const dot = document.createElement("div");
+      dot.className = "dot" + (i === 1 ? " active" : "");
+      dot.addEventListener("click", () => goTo(i-1));
+      dotsEl.appendChild(dot);
+    }
+
+    function update(){
+      slidesEl.style.transform = `translateX(-${index * 100}%)`;
+      counterEl.textContent = `${index + 1} / ${TOTAL}`;
+
+      [...dotsEl.children].forEach((d, i) => {
+        d.classList.toggle("active", i === index);
+      });
+    }
+
+    function goTo(i){
+      index = (i + TOTAL) % TOTAL;
+      update();
+      resetAutoplay(); // Reiniciar el autoplay cuando hay interacción manual
+    }
+
+    // Función para avanzar automáticamente
+    function autoAdvance() {
+      goTo(index + 1);
+    }
+
+    // Iniciar autoplay
+    function startAutoplay() {
+      stopAutoplay(); // Detener cualquier intervalo anterior
+      autoplayInterval = setInterval(autoAdvance, 5000); // 10 segundos
+    }
+
+    // Detener autoplay
+    function stopAutoplay() {
+      if (autoplayInterval) {
+        clearInterval(autoplayInterval);
+        autoplayInterval = null;
+      }
+    }
+
+    // Reiniciar autoplay
+    function resetAutoplay() {
+      stopAutoplay();
+      startAutoplay();
+    }
+
+    prevBtn.addEventListener("click", () => goTo(index - 1));
+    nextBtn.addEventListener("click", () => goTo(index + 1));
+
+    // Swipe touch
+    let startX = 0;
+    let isDown = false;
+
+    carousel.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+      isDown = true;
+    }, { passive:true });
+
+    carousel.addEventListener("touchend", (e) => {
+      if(!isDown) return;
+      isDown = false;
+      const endX = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : startX;
+      const dx = endX - startX;
+
+      if (Math.abs(dx) > 35){
+        if (dx > 0) goTo(index - 1);
+        else goTo(index + 1);
+      }
+    }, { passive:true });
+
+    // Keyboard
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") goTo(index - 1);
+      if (e.key === "ArrowRight") goTo(index + 1);
+    });
+
+    // Pausar autoplay cuando el mouse está sobre el carrusel
+    carousel.addEventListener("mouseenter", stopAutoplay);
+    carousel.addEventListener("mouseleave", startAutoplay);
+
+    // Iniciar
+    update();
+    startAutoplay(); // Iniciar el autoplay automático
+  </script>
+</body>
+</html>
